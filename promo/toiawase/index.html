@@ -368,6 +368,7 @@ section:nth-of-type(even) .card{background:var(--cream)}
       <div class="qdom"><button type="button" data-d="docomo.ne.jp">@docomo.ne.jp</button><button type="button" data-d="ezweb.ne.jp">@ezweb.ne.jp</button><button type="button" data-d="au.com">@au.com</button><button type="button" data-d="softbank.ne.jp">@softbank.ne.jp</button><button type="button" data-d="i.softbank.jp">@i.softbank.jp</button><button type="button" data-d="gmail.com">@gmail.com</button><button type="button" data-d="yahoo.co.jp">@yahoo.co.jp</button><button type="button" data-d="icloud.com">@icloud.com</button></div>
       <p class="qhint">ご家族や会の方のアドレスでもかまいません。お返事は dxbears.office@gmail.com から届きます。</p>
       <label>会員数（だいたいで結構です）<input name="members" maxlength="20" inputmode="numeric" placeholder="例：20名"></label>
+      <label>DXベアーズを何でお知りになりましたか（任意）<select name="how"><option value="">選んでください</option><option>Google などの検索</option><option>note</option><option>X</option><option>Instagram</option><option>Facebook</option><option>LINE</option><option>山の会へのメール</option><option>労山の報告書</option><option>プレスリリース・記事</option><option>知り合いから</option><option>その他</option></select></label>
       <label>ご質問・ご要望<em>必須</em><textarea name="message" rows="6" maxlength="3000" required placeholder="「画面だけ見てみたい」だけでもかまいません"></textarea></label>
       <div class="qhp" aria-hidden="true"><label>この欄は空のままにしてください<input name="hp" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="t"><input type="hidden" name="page">
@@ -382,8 +383,8 @@ section:nth-of-type(even) .card{background:var(--cream)}
 .qform{background:#fff;color:var(--ink);border-radius:14px;padding:20px 18px;margin:24px auto 0;max-width:560px;text-align:left}
 .qform label{display:block;font-size:17px;font-weight:700;margin-bottom:14px}
 .qform label em{font-style:normal;font-size:13px;background:var(--orange);color:#fff;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
-.qform input,.qform textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:18px;padding:10px 12px;border:2px solid #b9c7bf;border-radius:8px;background:#fff;color:var(--ink)}
-.qform input:focus,.qform textarea:focus{outline:3px solid #f0b37e;border-color:var(--green)}
+.qform input,.qform textarea,.qform select{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:18px;padding:10px 12px;border:2px solid #b9c7bf;border-radius:8px;background:#fff;color:var(--ink)}
+.qform input:focus,.qform textarea:focus,.qform select:focus{outline:3px solid #f0b37e;border-color:var(--green)}
 .qform .btn{display:block;width:100%;margin-top:6px;border:none;cursor:pointer;font-family:inherit}
 .qform .btn[disabled]{opacity:.6;cursor:wait}
 .qhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -424,9 +425,10 @@ section:nth-of-type(even) .card{background:var(--cream)}
     if(!E["message"].value.trim()){m.textContent="ご質問・ご要望をお書きください。";E["message"].focus();return}
     f.querySelector(".qaddr").textContent=em.value;sb.hidden=true;cf.hidden=false;cf.scrollIntoView({block:"center"});ga("form_confirm");
   });
+  function fdata(){var fd=new FormData(f),h=fd.get("how")||"";fd.delete("how");if(h)fd.set("message",fd.get("message")+"\n\n（何で知りましたか："+h+"）");return fd}
   b.addEventListener("click",function(){
     b.disabled=true;b.textContent="送信しています…";
-    fetch("https://script.google.com/macros/s/AKfycbyiPA5kbzYU4pkXGJx7vvpAq03aZG_2ybC64L1a0WAgMwRgN-t766p1q5u-gn3gQH6vRQ/exec",{method:"POST",mode:"no-cors",body:new URLSearchParams(new FormData(f))})
+    fetch("https://script.google.com/macros/s/AKfycbyiPA5kbzYU4pkXGJx7vvpAq03aZG_2ybC64L1a0WAgMwRgN-t766p1q5u-gn3gQH6vRQ/exec",{method:"POST",mode:"no-cors",body:new URLSearchParams(fdata())})
       .then(function(){f.hidden=true;var d=document.getElementById("qdone");d.hidden=false;d.scrollIntoView({block:"center"});ga("form_submit")})
       .catch(function(){b.disabled=false;b.textContent="これで送る";m.textContent="送れませんでした。通信のよい所でもう一度押すか、下のアドレスへメールでお送りください。"});
   });
