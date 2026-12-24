@@ -29,7 +29,8 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf(scope) !== 0) return;
   var key = req.mode === 'navigate' ? './' : url.pathname.substring(scope.length);
   if (req.mode !== 'navigate' && WK_SW_FILES.indexOf(key) < 0) return;
-  e.respondWith(fetch(req).then(function (res) {
+  /* ★12/25 画面を開くときは、毎回新しい版か確かめる（GitHub Pages は10分覚えさせるため） */
+  e.respondWith((req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req)).then(function (res) {
     if (res && res.ok) { var cp = res.clone(); caches.open(WK_SW_CACHE).then(function (c) { c.put(key, cp); }); }
     return res;
   }).catch(function () {
