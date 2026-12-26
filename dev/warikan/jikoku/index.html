@@ -175,7 +175,7 @@ function $(i){return document.getElementById(i)}
 function ev(k){if(window.gtag)gtag("event",k)}
 function yen(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function dev(){try{var d=localStorage.getItem("wk_dev");if(!d||!/^[0-9A-Za-z_-]{6,40}$/.test(d)){d="w"+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36);localStorage.setItem("wk_dev",d)}return d}catch(e){return "w"+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36)}}
-var n=2,T="22:00",L=null,rs=[],q=null;
+var n=2,T="21:00",L=null,rs=[],q=null;
 /* その時刻に乗ったときの高速代（車1台・片道）。w=0：今（2/2）／1：2/4 から（2/9） */
 function hw(r,min,w){return hwLeg_({hw:r.hwFee,hw2:r.hwFee2,mins:r.mins,tr:r.tr,pt:r.pt},new Date(2027,1,w?9:2,Math.floor(min/60),min%60),true,false,false).fee}
 function one(r,min,w,k){return Math.ceil((hw(r,min,w)+r.km*R)/k/10)*10}
